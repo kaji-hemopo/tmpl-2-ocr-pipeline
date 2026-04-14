@@ -1,0 +1,17 @@
+[railway]
+  builder = "dockerfile"
+  dockerfile = "docker/Dockerfile"
+
+[deploy]
+  num_replicas = 1
+  sleep = "none"
+  restart = "yes"
+  timeout = 60
+
+[deploy.startCommand]
+  command = "uvicorn app.api.routes:app --host 0.0.0.0 --port $PORT"
+
+[environment]
+  MAX_FILE_SIZE_MB = "10"
+  TESSERACT_LANG = "jpn+eng"
+  DEBUG = "false"

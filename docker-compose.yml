@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  ocr-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: ocr_pipeline_api
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - MAX_FILE_SIZE_MB=${MAX_FILE_SIZE_MB:-10}
+      - TESSERACT_LANG=${TESSERACT_LANG:-jpn+eng}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - TESSERACT_CMD=${TESSERACT_CMD:-tesseract}
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
